@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  /* Terminal gateway (landing page only) */
+  --color-terminal: #07080a;
+  --color-terminal-raised: #0e100e;
+  --color-terminal-green: #3ddc72;
+  --color-terminal-green-dim: #35a05e;
+  --color-terminal-line: #163420;
+
+  /* Paper dossier register — all five content sections */
+  --color-paper: #f4efe4;
+  --color-paper-raised: #ece4d2;
+  --color-paper-ink: #2b2420;
+  --color-paper-muted: #5c5145;
+  --color-paper-line: #ded5c2;
+  --color-paper-accent: #8a3324;
+}
+
+@theme inline {
+  --color-terminal: var(--color-terminal);
+  --color-terminal-raised: var(--color-terminal-raised);
+  --color-terminal-green: var(--color-terminal-green);
+  --color-terminal-green-dim: var(--color-terminal-green-dim);
+  --color-terminal-line: var(--color-terminal-line);
+
+  --color-paper: var(--color-paper);
+  --color-paper-raised: var(--color-paper-raised);
+  --color-paper-ink: var(--color-paper-ink);
+  --color-paper-muted: var(--color-paper-muted);
+  --color-paper-line: var(--color-paper-line);
+  --color-paper-accent: var(--color-paper-accent);
+
+  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-newsreader);
+  --font-hand: var(--font-caveat);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* CSS-only paper grain — inline SVG feTurbulence, no image asset. */
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Terminal "searching" line flicker — cheap CRT-scan flavor, no JS timers. */
+@keyframes flicker-in {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.flicker-in {
+  animation: flicker-in 240ms steps(1, end) both;
+}
